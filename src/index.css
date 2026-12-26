@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #fbf7ef;
+  --bg-parchment: #f4ecdc;
+  --bg-surface: #fffdf8;
+  --bg-sogan: #261911;
+  --bg-sogan-deep: #1a110b;
+  --gold-prada: #b68a3a;
+  --gold-soft: #e6d3ad;
+  --gold-hairline: rgba(182, 138, 58, 0.28);
+  --ink-primary: #2a1d14;
+  --ink-muted: #685547;
+  --accent-emerald: #1f5c43;
+  --accent-amber: #a86f18;
+  --accent-crimson: #8f2d2d;
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(182, 138, 58, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 92%, rgba(38, 25, 17, 0.06), transparent 42%),
+    var(--bg-ivory);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.wayang-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--gold-hairline);
+  box-shadow: 0 12px 34px -18px rgba(38, 25, 17, 0.18);
+}
+
+.wayang-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-prada), transparent);
+}
