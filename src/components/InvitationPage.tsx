@@ -162,38 +162,39 @@ export function InvitationPage({ config, onOpenAdmin, onToast }: InvitationPageP
     };
   }, [config.rsvp.googleSheetUrl, config.rsvp.livePollSeconds]);
 
-  // Simple WebAudio Gamelan Slendro synth
+  // Audio player: Kusuma Wijaya MP3 at 45% volume (looped)
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
   useEffect(() => {
-    if (!audioPlaying) return;
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
+    const src =
+      config.audio?.src && !config.audio.src.includes('gamelan.mp3')
+        ? config.audio.src
+        : './assets/audio/kusuma-wijaya.mp3';
 
-    const ctx = new AudioCtx();
-    const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-    let step = 0;
+    const audio = new Audio(src);
+    audio.loop = true;
+    audio.volume = 0.45;
+    audio.preload = 'auto';
+    audioRef.current = audio;
 
-    const playNote = () => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[step % notes.length];
-      step += 1;
-      gain.gain.setValueAtTime(0.06, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 1.4);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 1.45);
-    };
-
-    playNote();
-    const id = window.setInterval(playNote, 950);
     return () => {
-      window.clearInterval(id);
-      ctx.close().catch(() => {});
+      audio.pause();
+      audioRef.current = null;
     };
+  }, [config.audio?.src]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = 0.45;
+
+    if (audioPlaying) {
+      audio.play().catch(() => {
+        setAudioPlaying(false);
+      });
+    } else {
+      audio.pause();
+    }
   }, [audioPlaying]);
 
   const copyText = async (text: string, label: string) => {
@@ -461,7 +462,7 @@ export function InvitationPage({ config, onOpenAdmin, onToast }: InvitationPageP
           className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--gold-prada)]/50 bg-[var(--bg-sogan)]/95 px-3.5 py-1.5 text-xs font-semibold text-[var(--gold-soft)] shadow-md backdrop-blur-sm"
         >
           {audioPlaying ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          <span className="hidden sm:inline">{audioPlaying ? 'Gamelan Aktif' : 'Musik Mati'}</span>
+          <span className="hidden sm:inline">{audioPlaying ? 'Kusuma Wijaya' : 'Musik Mati'}</span>
         </motion.button>
         <motion.button
           type="button"

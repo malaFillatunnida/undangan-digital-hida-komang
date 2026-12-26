@@ -107,8 +107,8 @@
     "googleSheetUrl": "https://script.google.com/macros/s/AKfycbxIhXvOX7SE5qgrAv5A99k1ia0rX_8ycj5Ky1-KSuJoRldcgkf6GXXZsPr6rW8Fe4kktA/exec"
   },
   "audio": {
-    "judul": "Wonderful Gamelan Indonesia Traditional Music",
+    "judul": "Kusuma Wijaya",
     "mode": "file",
-    "src": "assets/audio/gamelan.mp3"
+    "src": "./assets/audio/kusuma-wijaya.mp3"
   }
 }

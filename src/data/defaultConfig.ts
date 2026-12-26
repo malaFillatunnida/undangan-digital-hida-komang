@@ -116,9 +116,9 @@ export const DEFAULT_CONFIG: InvitationConfig = {
     livePollSeconds: 20,
   },
   audio: {
-    judul: 'Gamelan Slendro — Javanese Heritage',
-    mode: 'synth',
-    src: '',
+    judul: 'Kusuma Wijaya',
+    mode: 'file',
+    src: './assets/audio/kusuma-wijaya.mp3',
   },
 };
 
