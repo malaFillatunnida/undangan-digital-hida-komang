@@ -58,3 +58,24 @@ body {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold-prada), transparent);
 }
+
+@keyframes goldFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translateY(-22px) translateX(8px) scale(1.25);
+    opacity: 0.65;
+  }
+}
+
+.gold-spark {
+  animation: goldFloat var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-spark {
+    animation: none !important;
+  }
+}
