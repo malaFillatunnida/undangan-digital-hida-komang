@@ -451,7 +451,7 @@ export function InvitationPage({ config, onOpenAdmin, onToast }: InvitationPageP
         )}
       </AnimatePresence>
 
-      {/* Floating Controls (Audio & Admin) di pojok kanan atas */}
+      {/* Floating Audio & Hidden Elegant Admin Button di Footer / Pojok Kanan Atas */}
       <div className="fixed top-3 right-3 z-40 flex items-center gap-2">
         <motion.button
           type="button"
@@ -463,16 +463,6 @@ export function InvitationPage({ config, onOpenAdmin, onToast }: InvitationPageP
         >
           {audioPlaying ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           <span className="hidden sm:inline">{audioPlaying ? 'Kusuma Wijaya' : 'Musik Mati'}</span>
-        </motion.button>
-        <motion.button
-          type="button"
-          whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-          onClick={onOpenAdmin}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--gold-hairline)] bg-[var(--bg-surface)]/95 px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] shadow-md backdrop-blur-sm hover:border-[var(--gold-prada)]"
-        >
-          <Settings className="h-4 w-4 text-[var(--gold-prada)]" aria-hidden="true" />
-          <span>Admin &amp; Tamu</span>
         </motion.button>
       </div>
 
@@ -1058,7 +1048,18 @@ export function InvitationPage({ config, onOpenAdmin, onToast }: InvitationPageP
         <p className="mt-1 text-xs text-[var(--gold-soft)]/80">
           Kulawarga Ageng {config.mempelai.pria.orangTua} &amp; {config.mempelai.wanita.orangTua}
         </p>
-        <p className="mt-3 text-[11px] text-white/50">
+        <div className="mt-4 flex items-center justify-center">
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            title="Panel Admin"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1 text-[11px] text-white/40 transition-colors hover:text-white/80"
+          >
+            <Settings className="h-3 w-3 transition-transform group-hover:rotate-45" />
+            <span>Admin Panel</span>
+          </button>
+        </div>
+        <p className="mt-3 text-[11px] text-white/40">
           Javanese Wayang Heritage (No-Photo Edition) • GitHub Pages &amp; Google Sheets Live Engine
         </p>
       </footer>
