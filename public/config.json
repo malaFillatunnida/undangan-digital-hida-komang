@@ -89,20 +89,20 @@
     "deskripsi": "Doa restu panjenengan sedaya sampun dados berkah ingkang tanpa upami tumrap kula sakaliyan. Nanging menawi panjenengan kersa paring tanda katresnan, saged lumantar rekening ing ngandhap menika:",
     "rekening": [
       {
-        "bank": "BCA / BRI",
-        "nomor": "083834660392",
+        "bank": "BRI",
+        "nomor": "304501007274502",
         "atasNama": "Hidayatush Sholihah",
-        "logo": "BCA"
+        "logo": "BRI"
       }
     ],
     "kadoFisik": {
       "penerima": "Hida&Komang",
-      "telepon": "083334660392",
+      "telepon": "083834660392",
       "alamat": "Da. Jawong, 09/03, Kembangarum, Mranggen"
     }
   },
   "rsvp": {
-    "whatsappNumber": "6283334660392",
+    "whatsappNumber": "6283834660392",
     "defaultPesan": "Sugeng rawuh! Kula ngaturaken matur nuwun inggil serat sedhahanipun.",
     "googleSheetUrl": "https://script.google.com/macros/s/AKfycbxIhXvOX7SE5qgrAv5A99k1ia0rX_8ycj5Ky1-KSuJoRldcgkf6GXXZsPr6rW8Fe4kktA/exec"
   },
